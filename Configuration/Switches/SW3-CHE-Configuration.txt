@@ -1,0 +1,40 @@
+BRANCHLINK TECHNOLOGIES
+CHENNAI SWITCH CONFIGURATION
+
+Device Name: SW3-CHE
+Location: Chennai
+Device Type: Cisco 2960 Switch
+
+1. PURPOSE
+
+Connects Chennai branch computers
+to the Chennai branch router.
+
+2. VLAN CONFIGURATION
+
+VLAN 210 - OPERATIONS
+Assigned Ports: Fa0/1 - Fa0/2
+
+VLAN 220 - ADMINISTRATION
+Assigned Ports: Fa0/3 - Fa0/4
+
+VLAN 230 - BRANCH_IT
+Assigned Ports: Fa0/5 - Fa0/6
+
+3. UPLINK
+
+Interface: GigabitEthernet0/1
+Connected Device: R3-CHE
+Purpose: VLAN trunk connection
+
+4. VERIFICATION COMMANDS
+
+show vlan brief
+show interfaces trunk
+show interfaces status
+show running-config
+
+5. PROJECT ROLE
+
+Provides departmental network separation
+for the Chennai branch.

@@ -1,0 +1,52 @@
+BRANCHLINK TECHNOLOGIES
+HEADQUARTERS SWITCH CONFIGURATION
+
+Device Name: SW1-HQ
+Location: Bengaluru Headquarters
+Device Type: Cisco 2960 Switch
+
+1. PURPOSE
+
+Connects headquarters computers and servers
+to the HQ router.
+
+2. VLAN CONFIGURATION
+
+VLAN 10 - HR
+Assigned Ports: Fa0/1 - Fa0/2
+
+VLAN 20 - FINANCE
+Assigned Ports: Fa0/3 - Fa0/4
+
+VLAN 30 - IT
+Assigned Ports: Fa0/5 - Fa0/6
+
+VLAN 40 - MANAGEMENT
+Assigned Ports: Fa0/7 - Fa0/8
+
+VLAN 50 - SERVERS
+Assigned Ports: Fa0/9 - Fa0/10
+
+3. UPLINK
+
+Interface: GigabitEthernet0/1
+Connected Device: R1-HQ
+Purpose: VLAN trunk connection
+
+Allowed VLANs:
+10, 20, 30, 40, 50
+
+4. VERIFICATION COMMANDS
+
+show vlan brief
+show interfaces trunk
+show interfaces status
+show running-config
+
+5. PROJECT ROLE
+
+Provides departmental network separation
+using VLAN technology.
+
+Computers belonging to different departments
+are assigned to their respective VLANs.

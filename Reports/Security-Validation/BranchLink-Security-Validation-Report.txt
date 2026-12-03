@@ -1,0 +1,132 @@
+# BRANCHLINK TECHNOLOGIES
+# SECURITY VALIDATION REPORT
+
+## 1. Project Information
+
+Project Name: BranchLink Technologies
+
+Project Type: Enterprise Multi-Branch Network
+
+Simulation Tool: Cisco Packet Tracer
+
+Security Feature: Access Control List (ACL)
+
+## 2. Purpose of Security Testing
+
+The purpose of security validation is to check how network traffic is controlled between different departments.
+
+In this project, an ACL was configured to restrict communication from the HR network to the Finance network.
+
+## 3. ACL Configuration
+
+ACL Name:
+
+BLOCK-HR-TO-FINANCE
+
+The ACL contains two rules.
+
+### Rule 1 – Deny HR to Finance
+
+Source Network:
+
+192.168.10.0/24
+
+Destination Network:
+
+192.168.20.0/24
+
+Action:
+
+Deny IP traffic.
+
+### Rule 2 – Permit Other Traffic
+
+Source:
+
+Any
+
+Destination:
+
+Any
+
+Action:
+
+Permit IP traffic.
+
+## 4. ACL Commands Used for Verification
+
+The following command was used on the headquarters router:
+
+show access-lists
+
+The displayed ACL configuration was:
+
+Extended IP access list BLOCK-HR-TO-FINANCE
+
+10 deny ip 192.168.10.0 0.0.0.255 192.168.20.0 0.0.0.255
+
+20 permit ip any any
+
+## 5. ACL Match Counters
+
+The following match counters were displayed:
+
+| ACL Rule | Match Count |
+|---|---:|
+| Deny HR to Finance | 44 |
+| Permit other traffic | 8 |
+
+### What Do These Counters Mean?
+
+A match counter increases when network traffic matches an ACL rule.
+
+- The deny rule recorded 44 matches.
+- The permit rule recorded 8 matches.
+
+These counters show that traffic matched both configured ACL rules.
+
+## 6. Security Policy
+
+The configured security policy is:
+
+| Source Department | Destination | Policy |
+|---|---|---|
+| HR | Finance | Deny |
+| Other IP traffic | Other destinations | Permit |
+
+This configuration demonstrates how an administrator can restrict communication between selected departmental networks.
+
+## 7. Why Are ACLs Important?
+
+ACLs help network administrators:
+
+- Restrict unwanted network communication.
+- Protect sensitive departmental resources.
+- Control traffic between different networks.
+- Apply basic network access policies.
+- Monitor traffic matching configured rules.
+
+## 8. Verification Summary
+
+| Security Check | Result |
+|---|---|
+| ACL created | Confirmed |
+| ACL name | BLOCK-HR-TO-FINANCE |
+| HR source network configured | Confirmed |
+| Finance destination network configured | Confirmed |
+| Deny rule configured | Confirmed |
+| Permit rule configured | Confirmed |
+| ACL match counters displayed | Confirmed |
+
+Note: ACL configuration and match counters were verified. A separate successful blocked-connectivity test should be documented if captured.
+
+## 9. Conclusion
+
+The BranchLink project demonstrates basic network traffic control using an Extended Access Control List.
+
+The configured ACL restricts IP traffic from the HR network to the Finance network while permitting other IP traffic according to the configured rule.
+
+This provides practical experience with basic network security and ACL verification.
+
+**Project:** BranchLink Technologies  
+**Report:** Security Validation Report

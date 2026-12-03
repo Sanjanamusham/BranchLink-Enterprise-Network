@@ -1,0 +1,71 @@
+BRANCHLINK TECHNOLOGIES
+DHCP SERVER CONFIGURATION
+
+Server Name: SRV-DHCP-DNS
+Location: Bengaluru Headquarters
+Server IP Address: 192.168.50.10
+Network: 192.168.50.0/24
+Default Gateway: 192.168.50.1
+
+1. PURPOSE
+
+DHCP stands for Dynamic Host Configuration Protocol.
+
+It automatically assigns IP addresses and
+network settings to client computers.
+
+2. DHCP SERVER
+
+The central DHCP server is located at HQ.
+
+DHCP Server Address: 192.168.50.10
+
+3. DHCP RELAY
+
+HQ Router: R1-HQ
+
+DHCP relay destination:
+192.168.50.10
+
+The router uses the ip helper-address command
+to forward DHCP requests from the configured
+HQ VLANs to the central DHCP server.
+
+4. VERIFIED CLIENT INFORMATION
+
+HR-PC1
+IP Address: 192.168.10.101
+Subnet Mask: 255.255.255.0
+Default Gateway: 192.168.10.1
+
+SALES-PC1
+IP Address: 192.168.110.101
+Subnet Mask: 255.255.255.0
+Default Gateway: 192.168.110.1
+
+OPS-PC1
+IP Address: 192.168.210.100
+Subnet Mask: 255.255.255.0
+Default Gateway: 192.168.210.1
+
+5. VERIFICATION COMMANDS
+
+On client computers:
+
+ipconfig
+ipconfig /all
+
+On router:
+
+show running-config
+show ip interface brief
+
+6. PROJECT ROLE
+
+DHCP reduces manual IP configuration and
+helps manage addressing across the enterprise.
+
+Note:
+Exact DHCP pool names, starting addresses,
+ending addresses, lease settings and DNS
+options are not transcribed in this document.

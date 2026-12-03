@@ -1,0 +1,106 @@
+BRANCHLINK TECHNOLOGIES
+HEADQUARTERS ROUTER CONFIGURATION
+
+Device Name: R1-HQ
+Location: Bengaluru Headquarters
+Device Type: Cisco 2911 Router
+
+1. PURPOSE
+
+R1-HQ is the central router of the BranchLink
+enterprise network.
+
+It connects the headquarters VLANs and provides
+WAN connectivity to Hyderabad and Chennai.
+
+2. VLAN GATEWAY CONFIGURATION
+
+VLAN 10 - HR
+Gateway: 192.168.10.1/24
+
+VLAN 20 - FINANCE
+Gateway: 192.168.20.1/24
+
+VLAN 30 - IT
+Gateway: 192.168.30.1/24
+
+VLAN 40 - MANAGEMENT
+Gateway: 192.168.40.1/24
+
+VLAN 50 - SERVERS
+Gateway: 192.168.50.1/24
+
+3. ROUTER INTERFACES
+
+GigabitEthernet0/0
+Purpose: Connection to HQ switch
+Configuration: Router-on-a-stick
+
+GigabitEthernet0/1
+IP Address: 10.0.0.1/30
+Purpose: WAN connection to Hyderabad
+
+GigabitEthernet0/2
+IP Address: 10.0.0.5/30
+Purpose: WAN connection to Chennai
+
+4. DHCP RELAY
+
+The following HQ VLANs use DHCP relay:
+
+VLAN 10
+VLAN 20
+VLAN 30
+VLAN 40
+
+DHCP Server: 192.168.50.10
+
+Command used:
+ip helper-address 192.168.50.10
+
+5. DYNAMIC ROUTING
+
+Routing Protocol: OSPF
+Area: 0
+
+OSPF advertises the HQ VLAN networks and both
+WAN networks.
+
+Verified OSPF neighbours:
+
+192.168.130.1
+192.168.230.1
+
+Neighbour state: FULL/DR
+
+6. SECURITY
+
+ACL Name:
+BLOCK-HR-TO-FINANCE
+
+Rule 10:
+deny ip 192.168.10.0 0.0.0.255
+192.168.20.0 0.0.0.255
+
+Rule 20:
+permit ip any any
+
+Observed ACL matches:
+44 on deny rule
+8 on permit rule
+
+ACL application interface and direction:
+To be documented from interface verification.
+
+7. VERIFICATION COMMANDS
+
+show ip interface brief
+show ip route
+show ip ospf neighbor
+show access-lists
+show running-config
+
+8. PROJECT ROLE
+
+R1-HQ provides inter-VLAN routing, WAN connectivity,
+dynamic routing and central network communication.

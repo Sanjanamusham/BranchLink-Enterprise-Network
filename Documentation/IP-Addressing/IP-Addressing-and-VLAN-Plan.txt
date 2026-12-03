@@ -1,0 +1,129 @@
+# BRANCHLINK TECHNOLOGIES
+## IP ADDRESSING AND VLAN PLAN
+
+### 1. Introduction
+
+This document explains how IP addresses and VLANs are used in the BranchLink network.
+
+The company has three office locations:
+
+- Bengaluru – Headquarters
+- Hyderabad – Branch Office
+- Chennai – Branch Office
+
+Each department has its own network. This helps organise computers and manage network communication.
+
+### 2. What is an IP Address?
+
+An IP address is a unique address assigned to a device on a network.
+
+It helps computers communicate with other devices.
+
+Example:
+
+192.168.10.101
+
+### 3. What is a Subnet Mask?
+
+A subnet mask identifies the network portion and the device portion of an IP address.
+
+BranchLink uses the following subnet mask for its departmental networks:
+
+255.255.255.0
+
+This is also written as /24.
+
+### 4. What is a Default Gateway?
+
+A default gateway is the address of the router that a computer uses to communicate with other networks.
+
+Example:
+
+HR Gateway: 192.168.10.1
+
+### 5. What is a VLAN?
+
+VLAN stands for Virtual Local Area Network.
+
+It allows us to separate different departments into different logical networks using the same physical switch.
+
+Example:
+
+HR computers belong to VLAN 10.
+
+Finance computers belong to VLAN 20.
+
+This separation helps organise network traffic and apply security rules.
+
+### 6. Bengaluru Headquarters – IP Addressing
+
+| VLAN | Department | Network Address | Default Gateway |
+|---|---|---|---|
+| 10 | HR | 192.168.10.0/24 | 192.168.10.1 |
+| 20 | Finance | 192.168.20.0/24 | 192.168.20.1 |
+| 30 | IT | 192.168.30.0/24 | 192.168.30.1 |
+| 40 | Management | 192.168.40.0/24 | 192.168.40.1 |
+| 50 | Servers | 192.168.50.0/24 | 192.168.50.1 |
+
+### 7. Hyderabad Branch – IP Addressing
+
+| VLAN | Department | Network Address | Default Gateway |
+|---|---|---|---|
+| 110 | Sales | 192.168.110.0/24 | 192.168.110.1 |
+| 120 | Support | 192.168.120.0/24 | 192.168.120.1 |
+| 130 | Branch IT | 192.168.130.0/24 | 192.168.130.1 |
+
+### 8. Chennai Branch – IP Addressing
+
+| VLAN | Department | Network Address | Default Gateway |
+|---|---|---|---|
+| 210 | Operations | 192.168.210.0/24 | 192.168.210.1 |
+| 220 | Administration | 192.168.220.0/24 | 192.168.220.1 |
+| 230 | Branch IT | 192.168.230.0/24 | 192.168.230.1 |
+
+### 9. WAN IP Addressing
+
+WAN stands for Wide Area Network.
+
+It connects different office locations over a network.
+
+BranchLink uses two WAN connections.
+
+| Connection | Network | HQ Address | Branch Address |
+|---|---|---|---|
+| HQ to Hyderabad | 10.0.0.0/30 | 10.0.0.1 | 10.0.0.2 |
+| HQ to Chennai | 10.0.0.4/30 | 10.0.0.5 | 10.0.0.6 |
+
+### 10. Server IP Addressing
+
+| Server | IP Address | Purpose |
+|---|---|---|
+| SRV-DHCP-DNS | 192.168.50.10 | DHCP and DNS services |
+| SRV-INTRANET | 192.168.50.20 | Internal company website |
+
+### 11. Example Client IP Addresses
+
+The following client addresses were verified in the project.
+
+| Computer | IP Address | Gateway |
+|---|---|---|
+| HR-PC1 | 192.168.10.101 | 192.168.10.1 |
+| SALES-PC1 | 192.168.110.101 | 192.168.110.1 |
+| OPS-PC1 | 192.168.210.100 | 192.168.210.1 |
+
+### 12. Why Do We Use This Addressing Plan?
+
+- Each department has a separate network.
+- Network devices can communicate using IP addresses.
+- Routers provide communication between different networks.
+- VLANs help organise departments.
+- The addressing plan makes network troubleshooting easier.
+
+### 13. Conclusion
+
+The BranchLink network uses private IPv4 addressing and VLANs to organise its three office locations.
+
+Each department has a separate subnet and default gateway. This makes the network easier to manage and secure.
+
+**Project:** BranchLink Technologies  
+**Document:** IP Addressing and VLAN Plan

@@ -1,0 +1,164 @@
+# BRANCHLINK TECHNOLOGIES
+# CONNECTIVITY TEST REPORT
+
+## 1. Project Information
+
+Project Name: BranchLink Technologies
+
+Project Type: Enterprise Multi-Branch Network
+
+Simulation Tool: Cisco Packet Tracer
+
+Office Locations:
+- Bengaluru – Headquarters
+- Hyderabad – Branch Office
+- Chennai – Branch Office
+
+## 2. Purpose of Testing
+
+The purpose of this report is to document the connectivity tests performed on the BranchLink network.
+
+These tests help verify whether computers, routers and servers can communicate across different departments and office locations.
+
+## 3. Gateway Connectivity
+
+The following computers were tested against their respective router gateways.
+
+| Computer | Gateway | Result |
+|---|---|---|
+| HR-PC1 | 192.168.10.1 | Successful |
+| SALES-PC1 | 192.168.110.1 | Successful |
+| OPS-PC1 | 192.168.210.1 | Successful |
+
+Result:
+
+All three tested computers successfully communicated with their local gateways.
+
+## 4. Branch-to-Branch Connectivity
+
+Communication was tested between computers located in different offices.
+
+| Source | Destination | Result |
+|---|---|---|
+| HR-PC1 | SALES-PC1 | Successful |
+| HR-PC1 | OPS-PC1 | Successful |
+
+Result:
+
+The tested computers successfully communicated across the Bengaluru, Hyderabad and Chennai networks.
+
+## 5. Server Connectivity
+
+The internal intranet server uses:
+
+IP Address: 192.168.50.20
+
+Tests performed:
+
+From SALES-PC1:
+- Initial ping request timed out.
+- The following three requests received replies.
+
+From OPS-PC1:
+- Four ping replies were received successfully.
+
+Result:
+
+Both tested branch computers were able to communicate with the internal intranet server.
+
+## 6. DNS Verification
+
+The internal company website uses the domain:
+
+intranet.branchlink.local
+
+Command used:
+
+ping intranet.branchlink.local
+
+Resolved IP Address:
+
+192.168.50.20
+
+Result:
+
+The internal domain name successfully resolved to the correct server IP address.
+
+## 7. Intranet Website Verification
+
+The internal company website was opened using:
+
+http://intranet.branchlink.local
+
+Successful access was observed from:
+
+- HR-PC1
+- SALES-PC1
+- OPS-PC1
+
+Result:
+
+The BranchLink internal website was accessible from the tested computers in all three offices.
+
+## 8. OSPF Routing Verification
+
+Command used on R1-HQ:
+
+show ip ospf neighbor
+
+Observed neighbours:
+
+| Neighbour ID | Address | State |
+|---|---|---|
+| 192.168.130.1 | 10.0.0.2 | FULL/DR |
+| 192.168.230.1 | 10.0.0.6 | FULL/DR |
+
+Result:
+
+Both branch routers established OSPF neighbour relationships with the headquarters router.
+
+## 9. Routing Table Verification
+
+Command used:
+
+show ip route
+
+The headquarters router displayed:
+
+- Directly connected HQ networks.
+- Directly connected WAN networks.
+- OSPF-learned Hyderabad networks.
+- OSPF-learned Chennai networks.
+
+Result:
+
+Remote branch networks were visible in the headquarters routing table.
+
+## 10. Overall Connectivity Summary
+
+| Test | Result |
+|---|---|
+| HQ gateway connectivity | Successful |
+| Hyderabad gateway connectivity | Successful |
+| Chennai gateway connectivity | Successful |
+| HR to Sales connectivity | Successful |
+| HR to Operations connectivity | Successful |
+| Sales to Intranet server | Successful after initial timeout |
+| Operations to Intranet server | Successful |
+| Internal DNS resolution | Successful |
+| Intranet website access | Successful |
+| OSPF neighbour formation | Successful |
+| Remote route learning | Successful |
+
+## 11. Conclusion
+
+The connectivity tests demonstrate that the BranchLink network supports communication between the tested departmental networks and office locations.
+
+The central intranet server was accessible from the tested branch computers.
+
+DNS resolution and OSPF routing were also verified successfully.
+
+This report records the results observed during the network testing process.
+
+**Project:** BranchLink Technologies  
+**Report:** Connectivity Test Report

@@ -1,0 +1,205 @@
+# BRANCHLINK TECHNOLOGIES
+## NETWORK TESTING AND VALIDATION GUIDE
+
+### 1. Introduction
+
+This document explains how the BranchLink network was tested after configuration.
+
+Testing helps confirm whether computers, routers, switches and servers are communicating correctly.
+
+The tests were performed using Cisco Packet Tracer.
+
+### 2. Tools Used for Testing
+
+The following commands were used:
+
+| Command | Purpose |
+|---|---|
+| ipconfig | Displays IP configuration |
+| ipconfig /all | Displays detailed network settings |
+| ping | Tests connectivity between devices |
+| tracert | Shows the route taken by network traffic |
+| nslookup | Checks DNS name resolution |
+| show ip interface brief | Displays router interface status |
+| show ip route | Displays routing table |
+| show ip ospf neighbor | Displays OSPF neighbour relationships |
+| show vlan brief | Displays VLAN information |
+| show access-lists | Displays ACL rules and match counters |
+
+### 3. IP Address Verification
+
+The following computers were checked.
+
+| Computer | IP Address | Default Gateway |
+|---|---|---|
+| HR-PC1 | 192.168.10.101 | 192.168.10.1 |
+| SALES-PC1 | 192.168.110.101 | 192.168.110.1 |
+| OPS-PC1 | 192.168.210.100 | 192.168.210.1 |
+
+**Result:** The displayed IP addresses, subnet masks and gateways matched their respective departmental networks.
+
+### 4. Default Gateway Testing
+
+The ping command was used to test communication between computers and their local router gateways.
+
+Examples:
+
+From HR-PC1:
+
+ping 192.168.10.1
+
+From SALES-PC1:
+
+ping 192.168.110.1
+
+From OPS-PC1:
+
+ping 192.168.210.1
+
+**Observed result:** All three gateway tests received replies.
+
+This confirms that the tested computers could communicate with their local router gateways.
+
+### 5. Branch Connectivity Testing
+
+Communication between different office locations was tested.
+
+The following tests were performed:
+
+- HR-PC1 to SALES-PC1
+- HR-PC1 to OPS-PC1
+
+**Observed result:** Both tests were successful.
+
+This demonstrates communication between the tested departmental networks across different offices.
+
+### 6. Server Connectivity Testing
+
+The internal intranet server uses this IP address:
+
+192.168.50.20
+
+From SALES-PC1:
+
+ping 192.168.50.20
+
+**Observed result:** The first request timed out, followed by three successful replies.
+
+From OPS-PC1:
+
+ping 192.168.50.20
+
+**Observed result:** Four successful replies were received.
+
+This confirms that the tested branch computers could communicate with the intranet server.
+
+### 7. DNS Testing
+
+DNS was tested using the internal company domain name.
+
+Command:
+
+ping intranet.branchlink.local
+
+Expected IP address:
+
+192.168.50.20
+
+**Observed result:** The domain name resolved to the correct intranet server IP address.
+
+This confirms that the internal DNS record was working during the test.
+
+### 8. Intranet Website Testing
+
+The internal website was accessed using:
+
+http://intranet.branchlink.local
+
+The website was successfully opened from:
+
+- HR-PC1
+- SALES-PC1
+- OPS-PC1
+
+**Observed result:** The BranchLink internal website was accessible from the tested computers in all three offices.
+
+### 9. OSPF Routing Verification
+
+OSPF was checked using:
+
+show ip ospf neighbor
+
+The following neighbours were displayed on R1-HQ:
+
+| Neighbour ID | IP Address | State |
+|---|---|---|
+| 192.168.130.1 | 10.0.0.2 | FULL/DR |
+| 192.168.230.1 | 10.0.0.6 | FULL/DR |
+
+**Observed result:** Both branch routers established OSPF neighbour relationships with the headquarters router.
+
+### 10. Routing Table Verification
+
+Command:
+
+show ip route
+
+The headquarters routing table displayed:
+
+- Directly connected HQ VLAN networks.
+- Directly connected WAN networks.
+- OSPF-learned Hyderabad networks.
+- OSPF-learned Chennai networks.
+
+**Observed result:** Remote branch networks appeared in the HQ routing table with the OSPF route code O.
+
+### 11. VLAN Verification
+
+Command:
+
+show vlan brief
+
+The command was executed on:
+
+- SW1-HQ
+- SW2-HYD
+- SW3-CHE
+
+The expected departmental VLANs were displayed as active.
+
+**Observed result:** The departmental VLANs and their assigned access ports were visible on all three switches.
+
+### 12. ACL Security Verification
+
+ACL name:
+
+BLOCK-HR-TO-FINANCE
+
+Configured rules:
+
+1. Deny IP traffic from 192.168.10.0/24 to 192.168.20.0/24.
+2. Permit other IP traffic.
+
+Verification command:
+
+show access-lists
+
+The displayed ACL included:
+
+- 44 matches on the deny rule.
+- 8 matches on the permit rule.
+
+These counters show that traffic matched both ACL rules.
+
+The actual blocked and permitted connectivity tests should be recorded separately using their ping results.
+
+### 13. Conclusion
+
+The BranchLink network was tested for IP addressing, gateway connectivity, branch communication, OSPF routing, VLAN configuration, DNS resolution and intranet access.
+
+The observed results demonstrate that the tested network services and communication paths were functioning.
+
+The ACL rules were also configured and their match counters were checked.
+
+**Project:** BranchLink Technologies  
+**Document:** Network Testing and Validation Guide

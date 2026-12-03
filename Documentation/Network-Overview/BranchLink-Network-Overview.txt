@@ -1,0 +1,222 @@
+# BRANCHLINK TECHNOLOGIES
+## ENTERPRISE NETWORK OVERVIEW
+
+### 1. Project Introduction
+
+BranchLink Technologies is a simulated company with three office locations:
+
+1. Bengaluru – Corporate Headquarters
+2. Hyderabad – Branch Office
+3. Chennai – Branch Office
+
+The purpose of this project is to design and configure a network that allows all three offices to communicate with each other.
+
+The network is created and tested using Cisco Packet Tracer.
+
+### 2. Project Objectives
+
+The main objectives are:
+
+- Connect three office locations.
+- Create separate networks for different departments.
+- Configure VLANs on switches.
+- Allow communication between different VLANs.
+- Connect branch offices using WAN links.
+- Configure OSPF for dynamic routing.
+- Provide DHCP and DNS services.
+- Host an internal company website.
+- Apply ACL rules to control network traffic.
+- Test network connectivity.
+
+### 3. Office Locations and Departments
+
+#### Bengaluru – Headquarters
+
+Departments:
+
+- HR
+- Finance
+- IT
+- Management
+- Server Room
+
+Main device: R1-HQ
+
+Switch: SW1-HQ
+
+#### Hyderabad – Branch Office
+
+Departments:
+
+- Sales
+- Customer Support
+- Branch IT
+
+Main device: R2-HYD
+
+Switch: SW2-HYD
+
+#### Chennai – Branch Office
+
+Departments:
+
+- Operations
+- Administration
+- Branch IT
+
+Main device: R3-CHE
+
+Switch: SW3-CHE
+
+### 4. Network Devices Used
+
+| Device | Quantity | Purpose |
+|---|---:|---|
+| Cisco 2911 Router | 3 | Connects office networks |
+| Cisco 2960 Switch | 3 | Connects computers and servers |
+| PC-PT | 20 | Represents company employees |
+| Server-PT | 2 | Provides network services |
+
+### 5. How Does the Network Work?
+
+The network works in the following way:
+
+1. Employees use computers connected to their office switches.
+2. Switches place computers into the correct departmental VLAN.
+3. Routers provide communication between different VLANs.
+4. WAN links connect Bengaluru with Hyderabad and Chennai.
+5. OSPF helps routers learn routes to remote networks.
+6. The central DHCP and DNS server provides network services.
+7. Employees can access the internal company website.
+8. ACL rules control which network traffic is allowed or blocked.
+
+### 6. Network Topology
+
+BranchLink uses a hub-and-spoke network design.
+
+Bengaluru is the central office.
+
+Hyderabad and Chennai connect directly to Bengaluru.
+
+The main connections are:
+
+- R1-HQ to R2-HYD
+- R1-HQ to R3-CHE
+
+Each router connects to its local switch.
+
+### 7. Technologies Used
+
+#### VLAN
+
+VLAN stands for Virtual Local Area Network.
+
+It separates departments into different logical networks.
+
+#### Inter-VLAN Routing
+
+It allows devices belonging to different VLANs to communicate through a router, subject to security rules.
+
+#### Router-on-a-Stick
+
+It uses one physical router interface with multiple logical subinterfaces to route traffic between VLANs.
+
+#### WAN
+
+WAN stands for Wide Area Network.
+
+It connects the three office locations.
+
+#### OSPF
+
+OSPF stands for Open Shortest Path First.
+
+It is a dynamic routing protocol that allows routers to exchange network route information automatically.
+
+#### DHCP
+
+DHCP stands for Dynamic Host Configuration Protocol.
+
+It automatically assigns IP addresses and other network settings to computers.
+
+#### DNS
+
+DNS stands for Domain Name System.
+
+It translates domain names into IP addresses.
+
+#### ACL
+
+ACL stands for Access Control List.
+
+It controls network traffic based on configured rules.
+
+### 8. Centralised Network Services
+
+The Bengaluru headquarters contains two servers.
+
+**SRV-DHCP-DNS**
+
+IP Address: 192.168.50.10
+
+Services:
+
+- DHCP
+- DNS
+
+**SRV-INTRANET**
+
+IP Address: 192.168.50.20
+
+Purpose:
+
+Hosts the internal BranchLink company website.
+
+Website address:
+
+http://intranet.branchlink.local
+
+### 9. Network Security
+
+BranchLink uses an ACL named:
+
+BLOCK-HR-TO-FINANCE
+
+Its configured rules are:
+
+- Deny traffic from the HR network to the Finance network.
+- Permit other IP traffic according to the second rule.
+
+This demonstrates how network administrators can control communication between departments.
+
+### 10. Project Testing
+
+The following areas were tested:
+
+- VLAN configuration.
+- Router interface status.
+- OSPF neighbour relationships.
+- Routing table information.
+- DHCP client addressing.
+- DNS name resolution.
+- Communication between office locations.
+- Access to the internal company website.
+- ACL configuration and security behaviour.
+
+### 11. Tools Used
+
+- Cisco Packet Tracer
+- Cisco IOS Command Line Interface
+- Windows Command Prompt
+
+### 12. Conclusion
+
+The BranchLink project demonstrates how a company can connect its headquarters and branch offices using routers, switches, VLANs and WAN connections.
+
+It also demonstrates basic network services, dynamic routing, network security and troubleshooting.
+
+This project provides practical experience with enterprise networking concepts.
+
+**Project:** BranchLink Technologies  
+**Environment:** Cisco Packet Tracer  
+**Project Type:** Simulated Enterprise Network

@@ -1,0 +1,60 @@
+BRANCHLINK TECHNOLOGIES
+CHENNAI BRANCH ROUTER CONFIGURATION
+
+Device Name: R3-CHE
+Location: Chennai
+Device Type: Cisco 2911 Router
+
+1. PURPOSE
+
+R3-CHE connects the Chennai branch network
+to the Bengaluru headquarters.
+
+2. DEPARTMENT VLANs
+
+VLAN 210 - OPERATIONS
+Network: 192.168.210.0/24
+Gateway: 192.168.210.1
+
+VLAN 220 - ADMINISTRATION
+Network: 192.168.220.0/24
+Gateway: 192.168.220.1
+
+VLAN 230 - BRANCH IT
+Network: 192.168.230.0/24
+Gateway: 192.168.230.1
+
+3. WAN CONNECTION
+
+Connection: R3-CHE to R1-HQ
+WAN Network: 10.0.0.4/30
+
+HQ Address: 10.0.0.5
+Chennai Address: 10.0.0.6
+
+4. DYNAMIC ROUTING
+
+Routing Protocol: OSPF
+Area: 0
+
+Verified neighbour from R1-HQ:
+192.168.230.1
+
+Neighbour address: 10.0.0.6
+Neighbour state: FULL/DR
+
+5. VERIFICATION COMMANDS
+
+show ip interface brief
+show ip route
+show ip ospf neighbor
+show running-config
+
+6. PROJECT ROLE
+
+R3-CHE provides connectivity between Chennai
+department VLANs and the corporate network.
+
+Note:
+Exact router subinterface configuration and
+OSPF router statements are not transcribed here.

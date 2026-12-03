@@ -1,0 +1,74 @@
+BRANCHLINK TECHNOLOGIES
+DNS SERVER CONFIGURATION
+
+Server Name: SRV-DHCP-DNS
+Location: Bengaluru Headquarters
+DNS Server IP: 192.168.50.10
+
+1. PURPOSE
+
+DNS stands for Domain Name System.
+
+It translates domain names into IP addresses.
+
+2. DNS SERVER
+
+DNS Server Address:
+192.168.50.10
+
+3. DNS RECORD
+
+Hostname:
+intranet.branchlink.local
+
+Record Type:
+A Record
+
+Destination IP:
+192.168.50.20
+
+4. INTRANET SERVER
+
+Server Name:
+SRV-INTRANET
+
+Server IP Address:
+192.168.50.20
+
+Purpose:
+Hosts the internal BranchLink company website.
+
+5. VERIFIED DNS TEST
+
+Command:
+
+ping intranet.branchlink.local
+
+Expected resolved address:
+
+192.168.50.20
+
+6. VERIFIED WEBSITE ACCESS
+
+The BranchLink intranet website was successfully
+opened from the following computers:
+
+HR-PC1
+SALES-PC1
+OPS-PC1
+
+Website URL:
+
+http://intranet.branchlink.local
+
+7. VERIFICATION COMMANDS
+
+ipconfig /all
+nslookup intranet.branchlink.local
+ping intranet.branchlink.local
+
+8. PROJECT ROLE
+
+DNS allows users across the company network
+to access internal resources using names
+instead of remembering IP addresses.
