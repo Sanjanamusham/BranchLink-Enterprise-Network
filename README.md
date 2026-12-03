@@ -2,21 +2,11 @@
 
 
 
-!\[BranchLink Network Topology](Screenshots/01-Topology/14-BranchLink-Final-Topology.png)
+\*\*A beginner-friendly enterprise networking simulation connecting three office locations using Cisco Packet Tracer.\*\*
 
 
 
-\*\*A simulated enterprise network connecting three office locations using Cisco Packet Tracer.\*\*
-
-
-
-!\[Cisco Packet Tracer](https://img.shields.io/badge/Tool-Cisco%20Packet%20Tracer-blue)
-
-!\[Networking](https://img.shields.io/badge/Category-Enterprise%20Networking-green)
-
-!\[Routing](https://img.shields.io/badge/Routing-OSPF-orange)
-
-!\[Security](https://img.shields.io/badge/Security-Extended%20ACL-red)
+!\[Cisco Packet Tracer](https://img.shields.io/badge/Tool-Cisco%20Packet%20Tracer-blue) !\[Enterprise Networking](https://img.shields.io/badge/Category-Enterprise%20Networking-green) !\[OSPF](https://img.shields.io/badge/Routing-OSPF-orange) !\[Extended ACL](https://img.shields.io/badge/Security-Extended%20ACL-red)
 
 
 
@@ -24,67 +14,155 @@
 
 
 
-\## 1. Project Overview
+\## 📌 Project at a Glance
 
 
 
-BranchLink Technologies is a simulated enterprise network project developed using Cisco Packet Tracer.
+| Project Detail | Description |
+
+|---|---|
+
+| Project Name | BranchLink Technologies |
+
+| Project Type | Enterprise Network Simulation |
+
+| Software | Cisco Packet Tracer |
+
+| Network Locations | Bengaluru, Hyderabad, Chennai |
+
+| Network Topology | Hub-and-Spoke |
+
+| Routing Protocol | OSPF (Area 0) |
+
+| Network Segmentation | VLANs |
+
+| Security | Extended Access Control Lists |
+
+| Services | DHCP, DNS, Internal Web Server |
+
+| Devices | 3 Routers, 3 Switches, 20 PCs, 2 Servers |
+
+| Status | Implemented, tested and documented |
 
 
 
-The project demonstrates how a company can connect its Headquarters (HQ) and two branch offices using routers, switches, VLANs and dynamic routing.
+\## 📸 1. Complete Network Topology
 
 
 
-The network is designed to provide communication between different departments while applying basic network security policies.
+The following screenshot shows the complete simulated enterprise network, including the three office locations, routers, switches, departmental PCs and servers.
 
 
 
-This project is intended for beginners who want practical experience with enterprise networking concepts.
+!\[Complete BranchLink Enterprise Network Topology](Screenshots/01-Topology/14-BranchLink-Final-Topology.png)
 
 
 
-\## 2. Project Objectives
+\*\*What you can see:\*\*
+
+\- Bengaluru Headquarters (HQ).
+
+\- Hyderabad Branch Office.
+
+\- Chennai Branch Office.
+
+\- Router-to-router WAN connections.
+
+\- Departmental VLAN networks.
+
+\- Central DHCP/DNS and intranet servers.
 
 
 
-The main objectives are:
+\## 📑 2. Quick Navigation
 
 
 
-\- Design a network connecting three office locations.
-
-\- Separate departments using VLANs.
-
-\- Configure IP addressing for different networks.
-
-\- Implement inter-VLAN routing.
-
-\- Configure DHCP for automatic IP allocation.
-
-\- Configure DNS for internal name resolution.
-
-\- Establish communication between branch offices.
-
-\- Implement OSPF dynamic routing.
-
-\- Apply Access Control Lists (ACLs).
-
-\- Host an internal company website.
-
-\- Perform connectivity and security testing.
+Use these links to explore the project without searching through every folder.
 
 
 
-\## 3. Network Locations
+\### Project files and configurations
 
 
 
-The simulated company operates from three locations.
+\- \[Open Packet Tracer Project](Packet%20Tracer/Project-Files/BranchLink-Enterprise-Network.pkt)
+
+\- \[Router Configurations](Configuration/Routers/)
+
+\- \[Switch Configurations](Configuration/Switches/)
+
+\- \[DHCP and DNS Configurations](Configuration/DHCP-DNS/)
 
 
 
-| Location | Role | Router |
+\### Documentation and reports
+
+
+
+\- \[Network Overview](Documentation/Network-Overview/BranchLink-Network-Overview.txt)
+
+\- \[IP Addressing and VLAN Plan](Documentation/IP-Addressing/IP-Addressing-and-VLAN-Plan.txt)
+
+\- \[Network Testing Guide](Documentation/Testing/Network-Testing-Guide.txt)
+
+\- \[Connectivity Test Report](Reports/Connectivity-Tests/BranchLink-Connectivity-Test-Report.txt)
+
+\- \[Security Validation Report](Reports/Security-Validation/BranchLink-Security-Validation-Report.txt)
+
+
+
+\### Screenshot gallery
+
+
+
+\- \[01 – Network Topology](Screenshots/01-Topology/)
+
+\- \[02 – VLAN Configuration](Screenshots/02-VLAN-Configuration/)
+
+\- \[03 – Router Interfaces](Screenshots/03-Router-Interfaces/)
+
+\- \[04 – OSPF Routing](Screenshots/04-OSPF-Routing/)
+
+\- \[05 – DHCP and DNS](Screenshots/05-DHCP-DNS/)
+
+\- \[06 – Connectivity Tests](Screenshots/06-Connectivity-Tests/)
+
+\- \[07 – Internal Intranet](Screenshots/07-Intranet/)
+
+\- \[08 – ACL Security](Screenshots/08-ACL-Security/)
+
+
+
+\---
+
+
+
+\## 🌐 3. Project Overview
+
+
+
+BranchLink Technologies is a simulated company with one headquarters and two branch offices.
+
+
+
+The objective of this project is to design and configure a network that allows employees in different departments and office locations to communicate with each other.
+
+
+
+The network uses Cisco routers and switches to connect different locations, VLANs to separate departments, and OSPF to exchange routing information between routers.
+
+
+
+It also provides centralised DHCP, DNS and internal website services.
+
+
+
+\### Business locations
+
+
+
+| Location | Office Role | Router |
 
 |---|---|---|
 
@@ -96,11 +174,11 @@ The simulated company operates from three locations.
 
 
 
-Bengaluru Headquarters acts as the central office.
+Bengaluru acts as the central office. Both branches connect to the headquarters through separate WAN links.
 
 
 
-\## 4. Network Devices
+\## 🏢 4. Network Devices
 
 
 
@@ -108,53 +186,21 @@ Bengaluru Headquarters acts as the central office.
 
 |---|---:|---|
 
-| Cisco 2911 Routers | 3 | Connect office networks |
+| Cisco 2911 Router | 3 | Connect different office networks |
 
-| Cisco 2960 Switches | 3 | Connect departmental devices |
+| Cisco 2960 Switch | 3 | Connect departmental devices |
 
-| PCs | 20 | Represent department users |
+| PC-PT | 20 | Represent employee computers |
 
-| Servers | 2 | Provide DHCP, DNS and intranet services |
-
-
-
-\*\*Simulation software:\*\* Cisco Packet Tracer
+| Server-PT | 2 | Provide network services |
 
 
 
-\## 5. Network Architecture
+\## 🧩 5. Department and VLAN Design
 
 
 
-The network follows a hub-and-spoke topology.
-
-
-
-\- Bengaluru HQ connects to Hyderabad.
-
-\- Bengaluru HQ connects to Chennai.
-
-\- Both branch offices communicate through the headquarters router.
-
-
-
-The network uses Ethernet WAN links in the Packet Tracer simulation.
-
-
-
-\### Network topology
-
-
-
-!\[Final BranchLink topology](Screenshots/01-Topology/14-BranchLink-Final-Topology.png)
-
-
-
-\## 6. Department and VLAN Configuration
-
-
-
-Each department has a separate VLAN.
+Each department has a separate VLAN. This logically separates departmental traffic.
 
 
 
@@ -210,7 +256,7 @@ Each department has a separate VLAN.
 
 
 
-Each departmental network uses a /24 subnet mask (255.255.255.0).
+All departmental networks use a /24 subnet mask (255.255.255.0).
 
 
 
@@ -218,91 +264,139 @@ Each departmental network uses a /24 subnet mask (255.255.255.0).
 
 
 
-!\[HQ VLAN configuration](Screenshots/02-VLAN-Configuration/01-SW1-HQ-VLAN-Configuration.png)
+The following screenshot shows the VLAN configuration on the headquarters switch.
 
 
 
-\## 7. IP Addressing and WAN Configuration
+!\[HQ Switch VLAN Configuration](Screenshots/02-VLAN-Configuration/01b-SW1-HQ-VLAN-Brief-Clean.png)
 
 
 
-The following WAN networks connect the three routers.
+\## 🔌 6. IP Addressing and WAN Connectivity
 
 
 
-| Connection | Network | Router IP Addresses |
+The network uses private IPv4 addressing.
+
+
+
+\### WAN connections
+
+
+
+| Connection | Network | Router Addresses |
 
 |---|---|---|
 
-| HQ – Hyderabad | 10.0.0.0/30 | 10.0.0.1 and 10.0.0.2 |
+| HQ – Hyderabad | 10.0.0.0/30 | 10.0.0.1 – 10.0.0.2 |
 
-| HQ – Chennai | 10.0.0.4/30 | 10.0.0.5 and 10.0.0.6 |
-
-
-
-Default gateways for departmental VLANs use the .1 address of their respective subnets.
+| HQ – Chennai | 10.0.0.4/30 | 10.0.0.5 – 10.0.0.6 |
 
 
 
-Examples:
+\### Default gateway examples
 
 
 
-\- HR Gateway: 192.168.10.1
+| Department | Default Gateway |
 
-\- Finance Gateway: 192.168.20.1
+|---|---|
 
-\- Sales Gateway: 192.168.110.1
+| HR | 192.168.10.1 |
 
-\- Operations Gateway: 192.168.210.1
+| Finance | 192.168.20.1 |
 
+| Sales | 192.168.110.1 |
 
-
-\## 8. Technologies Implemented
-
-
-
-\### 8.1 VLAN Configuration
+| Operations | 192.168.210.1 |
 
 
 
-VLANs are used to logically separate departments within each office.
+The router interfaces provide the default gateways for the departmental VLANs.
 
 
 
-This helps organise the network and manage departmental traffic.
+\## ⚙️ 7. Technologies and How They Work
 
 
 
-\### 8.2 Inter-VLAN Routing
+This section explains the networking concepts implemented in the project.
 
 
 
-Router-on-a-stick configuration allows communication between different VLANs through router subinterfaces.
+\### 7.1 VLAN – Virtual Local Area Network
 
 
 
-\### 8.3 DHCP
+\*\*What it does:\*\* VLANs divide one physical switch network into multiple logical networks.
 
 
 
-The central DHCP server automatically assigns IP addresses to departmental computers.
+\*\*How it works in BranchLink:\*\* HR, Finance, IT and Management are placed in separate VLANs. This helps isolate departmental traffic.
 
 
 
-The `ip helper-address` command is configured on the HQ router's departmental subinterfaces to forward DHCP requests to the central server.
+\### 7.2 Inter-VLAN Routing
 
 
 
-\### 8.4 DNS
+\*\*What it does:\*\* Allows devices in different VLANs to communicate through a router.
 
 
 
-DNS provides internal name resolution.
+\*\*How it works in BranchLink:\*\* Router-on-a-stick uses router subinterfaces and 802.1Q VLAN tagging to route traffic between departmental networks.
 
 
 
-The internal company website uses:
+\### 7.3 OSPF – Open Shortest Path First
+
+
+
+\*\*What it does:\*\* OSPF is a dynamic routing protocol that allows routers to exchange network routes.
+
+
+
+\*\*How it works in BranchLink:\*\* All three routers participate in OSPF Area 0. The routers learn remote departmental networks through OSPF.
+
+
+
+\*\*Routing evidence:\*\*
+
+
+
+!\[HQ OSPF Routing Table](Screenshots/04-OSPF-Routing/06-R1-HQ-Complete-Routing-Table.png)
+
+
+
+\### 7.4 DHCP – Dynamic Host Configuration Protocol
+
+
+
+\*\*What it does:\*\* Automatically assigns IP addresses and other network settings to computers.
+
+
+
+\*\*How it works in BranchLink:\*\* The central DHCP server provides IP addressing to departmental computers. DHCP relay forwards requests from remote VLANs to the central server.
+
+
+
+\*\*DHCP evidence:\*\*
+
+
+
+!\[Central DHCP Pools](Screenshots/05-DHCP-DNS/20-DHCP-Pools.png)
+
+
+
+\### 7.5 DNS – Domain Name System
+
+
+
+\*\*What it does:\*\* Converts domain names into IP addresses.
+
+
+
+\*\*How it works in BranchLink:\*\* The internal DNS record resolves:
 
 
 
@@ -310,7 +404,7 @@ The internal company website uses:
 
 
 
-The domain resolves to:
+To:
 
 
 
@@ -318,41 +412,33 @@ The domain resolves to:
 
 
 
-\### 8.5 OSPF Routing
+\*\*DNS evidence:\*\*
 
 
 
-Open Shortest Path First (OSPF) is configured to exchange routing information between the three routers.
+!\[Internal DNS Records](Screenshots/05-DHCP-DNS/21-DNS-Records.png)
 
 
 
-All routers participate in Area 0.
+\### 7.6 Extended Access Control List (ACL)
 
 
 
-\### OSPF routing evidence
+\*\*What it does:\*\* Controls network traffic based on rules such as source and destination IP addresses.
 
 
 
-!\[OSPF routing evidence](Screenshots/04-OSPF-Routing/06-R1-HQ-Complete-Routing-Table.png)
+\*\*How it works in BranchLink:\*\* An Extended ACL named `BLOCK-HR-TO-FINANCE` restricts traffic from the HR network to the Finance network.
 
 
 
-\### 8.6 Access Control Lists
+\- Source: `192.168.10.0/24`
 
+\- Destination: `192.168.20.0/24`
 
+\- Deny rule: HR-to-Finance traffic.
 
-An Extended ACL named `BLOCK-HR-TO-FINANCE` is configured to restrict IP traffic from the HR network to the Finance network.
-
-
-
-The ACL includes:
-
-
-
-\- A deny rule for HR-to-Finance traffic.
-
-\- A permit rule for other IP traffic.
+\- Permit rule: Other IP traffic.
 
 
 
@@ -360,91 +446,63 @@ The ACL is applied outbound on the HQ router's Finance subinterface.
 
 
 
-\### 8.7 Internal Intranet Website
+\*\*ACL configuration and match-counter evidence:\*\*
 
 
 
-An internal company website is hosted on the intranet server.
+!\[HQ ACL Configuration and Match Counters](Screenshots/08-ACL-Security/24-R1-HQ-ACL-Binding-and-Match-Counters.png)
 
 
 
-Server IP address:
+\*\*Security validation note:\*\* ACL configuration and match counters were verified. The counters alone do not prove a separate end-to-end blocked-connectivity test.
 
 
 
-`192.168.50.20`
+\### 7.7 Internal Intranet Website
 
 
 
-Website address:
+\*\*What it does:\*\* Provides an internal website accessible through the simulated company network.
 
 
 
-`http://intranet.branchlink.local`
+\*\*How it works in BranchLink:\*\* The intranet server hosts a company webpage.
 
 
 
-The website was accessed from representative PCs in the HQ and branch offices.
+| Setting | Value |
+
+|---|---|
+
+| Server IP | 192.168.50.20 |
+
+| Website | http://intranet.branchlink.local |
+
+| DNS Server | 192.168.50.10 |
 
 
 
-\### Internal website evidence
+The website was accessed from representative PCs in the headquarters and branch offices.
 
 
 
-!\[BranchLink internal intranet](Screenshots/07-Intranet/13-BranchLink-Intranet-Webpage.png)
+\*\*Intranet evidence:\*\*
 
 
 
-\## 9. DHCP and DNS Services
+!\[BranchLink Internal Intranet Website](Screenshots/07-Intranet/13-BranchLink-Intranet-Webpage.png)
 
 
 
-The central DHCP/DNS server uses:
+\## 🧪 8. Connectivity Testing
 
 
 
-`192.168.50.10`
+Connectivity tests were performed to verify communication between departmental networks, branch offices and central services.
 
 
 
-The intranet server uses:
-
-
-
-`192.168.50.20`
-
-
-
-DHCP provides automatic IP allocation to the departmental PCs.
-
-
-
-DNS resolves the internal company domain to the intranet server address.
-
-
-
-\### DHCP and DNS evidence
-
-
-
-!\[DHCP pools](Screenshots/05-DHCP-DNS/20-DHCP-Pools.png)
-
-
-
-!\[DNS records](Screenshots/05-DHCP-DNS/21-DNS-Records.png)
-
-
-
-\## 10. Connectivity Testing
-
-
-
-The following tests were performed during implementation.
-
-
-
-| Test | Result |
+| Test | Observed Result |
 
 |---|---|
 
@@ -468,35 +526,47 @@ The following tests were performed during implementation.
 
 | OSPF neighbour formation | Successful |
 
-| Remote network route learning | Successful |
+| Remote route learning | Successful |
 
 
 
-These results are based on the connectivity tests performed during the project.
+\### Connectivity test evidence
 
 
 
-\## 11. Security Validation
+!\[Sales PC Connectivity Tests](Screenshots/06-Connectivity-Tests/11-SALES-PC1-Ping-Tests-to-HQ.png)
 
 
 
-The project demonstrates basic departmental network access control.
+The screenshots and connectivity report provide evidence of the tests performed during the simulation.
 
 
 
-\*\*ACL Name:\*\* `BLOCK-HR-TO-FINANCE`
+\[View the Complete Connectivity Test Report](Reports/Connectivity-Tests/BranchLink-Connectivity-Test-Report.txt)
 
 
 
-\*\*Source Network:\*\* `192.168.10.0/24`
+\## 🔐 9. Security Validation
 
 
 
-\*\*Destination Network:\*\* `192.168.20.0/24`
+The project demonstrates basic departmental traffic control using an Extended ACL.
 
 
 
-The ACL was verified using:
+\*\*ACL name:\*\* `BLOCK-HR-TO-FINANCE`
+
+
+
+\*\*Source network:\*\* `192.168.10.0/24`
+
+
+
+\*\*Destination network:\*\* `192.168.20.0/24`
+
+
+
+The ACL configuration and match counters were checked using:
 
 
 
@@ -508,23 +578,19 @@ show access-lists
 
 
 
-The displayed ACL counters confirmed matches against the configured deny and permit rules.
+The security validation report contains the recorded configuration and test details.
 
 
 
-\*\*Note:\*\* ACL configuration and counters were verified. The counters alone do not establish the success of a separate end-to-end blocked-connectivity test.
+\[View Security Validation Report](Reports/Security-Validation/BranchLink-Security-Validation-Report.txt)
 
 
 
-\### ACL evidence
+\## 📂 10. Project Folder Structure
 
 
 
-!\[ACL configuration and security evidence](Screenshots/08-ACL-Security/24-R1-HQ-ACL-Binding-and-Match-Counters.png)
-
-
-
-\## 12. Project Folder Structure
+The repository is organised into separate folders to make it easier for beginners to explore.
 
 
 
@@ -596,7 +662,83 @@ BranchLink/
 
 
 
-\## 13. Learning Outcomes
+\## 🚀 11. How to Download and Run the Project
+
+
+
+Follow these steps if you are new to GitHub and Cisco Packet Tracer.
+
+
+
+\### Step 1 – Download the project
+
+
+
+Click the green \*\*Code\*\* button on this GitHub repository and select \*\*Download ZIP\*\*.
+
+
+
+Alternatively, use Git:
+
+
+
+```bash
+
+git clone https://github.com/Sanjanamusham/BranchLink-Enterprise-Network.git
+
+```
+
+
+
+\### Step 2 – Extract the ZIP file
+
+
+
+If you downloaded the ZIP file, extract it to your computer.
+
+
+
+\### Step 3 – Open the Packet Tracer project
+
+
+
+Navigate to:
+
+
+
+`Packet Tracer/Project-Files/`
+
+
+
+Open:
+
+
+
+`BranchLink-Enterprise-Network.pkt`
+
+
+
+\### Step 4 – Explore the network
+
+
+
+Open the routers, switches, PCs and servers to inspect their configurations.
+
+
+
+\### Step 5 – Review the documentation
+
+
+
+Refer to the Configuration, Documentation, Reports and Screenshots folders to understand how the network was designed, configured and tested.
+
+
+
+\*\*Required software:\*\* Cisco Packet Tracer.
+
+
+
+\## 🎯 12. Learning Outcomes
 
 
 
@@ -620,83 +762,43 @@ Through this project, I gained practical experience with:
 
 \- Extended ACL configuration.
 
+\- Internal web server setup.
+
 \- Network connectivity testing.
 
 \- Basic network troubleshooting.
 
-\- Technical documentation.
+\- Technical documentation and GitHub project management.
 
 
 
-\## 14. Project Limitations
+\## ⚠️ 13. Project Limitations
 
 
 
-This is an educational network simulation.
+This project is an educational network simulation created using Cisco Packet Tracer.
 
 
 
-It does not represent a complete production enterprise deployment.
+It demonstrates fundamental enterprise networking concepts but does not represent a complete production enterprise deployment.
 
 
 
-The project focuses on fundamental networking concepts and their practical implementation in Cisco Packet Tracer.
+The network uses simulated devices and Ethernet WAN connections. It does not include physical infrastructure, real ISP connectivity, enterprise firewalls or high-availability configurations.
 
 
 
-\## 15. How to Use This Project
+\## 👩‍💻 14. Project Information
 
 
 
-1\. Download or clone this repository.
-
-2\. Open the `Packet Tracer/Project-Files` folder.
-
-3\. Open `BranchLink-Enterprise-Network.pkt` using Cisco Packet Tracer.
-
-4\. Explore the routers, switches, PCs and servers.
-
-5\. Refer to the `Configuration` folder for device configurations.
-
-6\. Refer to the `Documentation` and `Reports` folders to understand the network design and test results.
-
-7\. Refer to the `Screenshots` folder for implementation evidence.
+This project was developed as part of my practical learning journey in networking and IT infrastructure.
 
 
 
-\## 16. Project Information
-
-
-
-| Detail | Information |
-
-|---|---|
-
-| Project Name | BranchLink Technologies |
-
-| Category | Enterprise Networking |
-
-| Tool | Cisco Packet Tracer |
-
-| Topology | Hub-and-Spoke |
-
-| Routing Protocol | OSPF |
-
-| Security | Extended ACL |
-
-| Project Type | Educational Network Simulation |
-
-| Status | Implementation and documentation completed; portfolio publication pending |
-
-
-
-\---
+The objective was to understand how multiple office networks can communicate, how departments can be separated using VLANs, and how routing, network services and access control work together.
 
 
 
 \*\*Thank you for exploring BranchLink Technologies!\*\*
-
-
-
-This project represents my practical learning journey in enterprise networking and network administration.
 
