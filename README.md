@@ -52,7 +52,7 @@ The goal is to show how a real business connects its offices so that employees c
 - talk to other departments and other offices,
 - and still be kept away from data they should not see.
 
-> **New to networking?** Section [5](#5-how-it-works-for-beginners) explains every idea in plain English, and Section [8](#8-verify-it-yourself) shows the commands you can run to check each part.
+> **New to networking?** Section [5](#5-how-it-works-for-beginners) explains every idea in simple way, and Section [8](#8-verify-it-yourself) shows the commands you can run to check each part.
 
 ### At a glance
 
@@ -184,7 +184,7 @@ Here is what happens when **SALES-PC1** in Hyderabad opens `http://intranet.bran
 5. **HQ delivers it.** R1-HQ forwards the traffic to the SERVERS network, and the intranet server replies along the same path.
 6. **The page appears.** The BranchLink intranet page loads in the PC's browser.
 
-### Key ideas in plain English
+### Key ideas 
 
 | Concept | What it means here |
 |---|---|
@@ -576,7 +576,7 @@ This is an educational simulation, not a production deployment.
 | Security | Extended ACL |
 | Services | DHCP, DNS, HTTP intranet |
 | Project type | Educational network simulation |
-| Status | Completed |
+
 
 ---
 
